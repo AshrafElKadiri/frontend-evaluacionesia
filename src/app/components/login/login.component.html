@@ -1,0 +1,46 @@
+<mat-grid-list [cols]="cols" rowHeight="10vh" style="background-color: #eef3ff;" >
+  <mat-grid-tile [colspan]="cols1">
+    <div class="left-side-1">
+      
+    </div>
+
+  </mat-grid-tile>
+
+  <!-- Formulario de inicio de sesión -->
+  <mat-grid-tile [rowspan]="10" [colspan]="cols2" style="background-color: white;">
+    <mat-card class="example-card">
+        <h4 class="title">Bienvenido a EvaluaIA</h4>
+        <span class="subtitle">Inicio de sesión</span>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          
+            <mat-label class="mat-subtitle">Correo electrónico</mat-label>
+            <mat-form-field appearance="outline" class="full-width mat-field">
+                <input matInput type="email" formControlName="email" required>
+                <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Correo es requerido</mat-error>
+                <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Correo inválido</mat-error>
+            </mat-form-field>
+            
+            <mat-label class="mat-subtitle">Contraseña</mat-label>
+            <mat-form-field appearance="outline" class="full-width">
+              <input matInput type="password" formControlName="pass" required />
+              <mat-error *ngIf="loginForm.get('pass')?.hasError('required')">Contraseña es requerida</mat-error>
+            </mat-form-field>
+
+            <button mat-flat-button color="primary" class="full-width submit-btn" [disabled]="loginForm.invalid">
+                Iniciar sesión
+            </button>
+        </form>
+
+        <span class="login-text">
+          Nuevo en EvaluaIA?
+          <a href="/registro" class="login-link">Crea una cuenta</a>
+        </span>
+      </mat-card>
+    
+  </mat-grid-tile>
+
+  <mat-grid-tile *ngIf="!isMobile" class="left-side-2" [colspan]="cols1" rowspan="9">
+      <img src="https://i.postimg.cc/50gSSzXP/miau.webp" alt="Logo" class="logo">
+  </mat-grid-tile>
+</mat-grid-list>

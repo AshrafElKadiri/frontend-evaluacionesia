@@ -1,0 +1,52 @@
+.app-container {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.header {
+  z-index: 1000;
+  flex-shrink: 0;
+}
+
+.main-container {
+
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Configuración del sidenav */
+.main-container mat-sidenav-container {
+  height: 100%;
+  flex: 1;
+}
+
+.main-container mat-sidenav-content {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: rgb(238, 245, 249);
+}
+
+.content {
+  box-sizing: border-box;
+  padding: 24px;
+  margin: 0 auto;
+  max-width: 1300px;
+  min-height: calc(100vh - 120px);
+}
+
+.hide-menu{
+  font-size: 14px;
+  font-weight: 400;
+  font-family: 'Poppins', sans-serif;
+  color: rgb(58, 71, 82);
+}
+
+.nav-icon {
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+

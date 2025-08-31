@@ -1,0 +1,160 @@
+.cardWithShadow{
+    background-color: white;
+    box-shadow: none !important;
+    margin-bottom: 30px;
+}
+
+.txt-enc{
+    font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.096px;
+  line-height: 20px;
+  text-align: left;
+  text-indent: 0;
+  text-overflow: ellipsis;
+  overflow: hidden; /* necesario para que el ellipsis funcione */
+  white-space: nowrap; /* para una sola línea con ellipsis */
+  vertical-align: middle;
+
+  color: rgb(58, 71, 82);
+
+  background-attachment: scroll;
+  background-clip: border-box;
+  background-color: rgb(255, 255, 255);
+  background-image: none;
+  background-origin: padding-box;
+  background-position-x: 0%;
+  background-position-y: 0%;
+  background-repeat: repeat;
+  background-size: auto;
+
+  border-bottom-color: rgb(235, 241, 246);
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+
+  outline-color: rgb(58, 71, 82);
+  outline-style: none;
+  outline-width: 0px;
+}
+
+.txt-normal {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.256px;
+  line-height: 20px;
+  text-align: left;
+  text-indent: 0;
+  text-overflow: ellipsis;
+  overflow: hidden; /* necesario para que el ellipsis funcione */
+  white-space: nowrap; /* evita que el texto baje de línea */
+  vertical-align: middle;
+  color: rgb(58, 71, 82);
+
+  background-attachment: scroll;
+  background-clip: border-box;
+  background-color: rgb(255, 255, 255);
+  background-image: none;
+  background-origin: padding-box;
+  background-position-x: 0%;
+  background-position-y: 0%;
+  background-repeat: repeat;
+  background-size: auto;
+
+  border-bottom-color: rgb(235, 241, 246);
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.title {
+    color: rgb(58, 71, 82);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.subtitle {
+  color: rgb(58, 71, 82);
+  font-size: 14px;
+  margin-top: 8px;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 30px;
+
+}
+
+.mat-subtitle{
+    box-sizing: border-box;
+    display: block;
+    color: rgb(58, 71, 82);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    width: 420px;
+    line-height: 21.344px;
+    margin-top: 10px;
+
+}
+
+.login-text{
+    box-sizing: border-box;
+    color: rgb(58, 71, 82);
+    color-scheme: light;
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    margin-top: 24px;
+    line-height: 21.344px;
+}
+
+.login-link{
+    box-sizing: border-box;
+    color: rgb(27, 132, 255);
+    color-scheme: light;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.submit-btn{
+    margin-top: 25px;
+}
+
+.mat-field{
+    margin-bottom: 10px;
+}
+
+.logo1{
+    width: 125px;
+    height: 125px;;
+}
+
+.margin-5{
+    margin-top: 5px;
+}
+
+a.dashboard-link {
+  color: black;              /* Color normal */
+  text-decoration: none;     /* Sin subrayado */
+  transition: color 0.3s;    /* Suaviza el cambio */
+}
+
+a.dashboard-link:hover {
+  color: rgb(27, 132, 255);            /* Color al pasar el ratón */
+}
+
+::ng-deep .mat-mdc-dialog-title {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 20px !important;
+}
+
+
+
+

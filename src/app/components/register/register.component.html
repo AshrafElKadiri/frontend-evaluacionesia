@@ -1,0 +1,78 @@
+<mat-grid-list [cols]="cols" rowHeight="10vh" style="background-color: #eef3ff;">
+  <!-- Logo a la izquierda -->
+  <mat-grid-tile [colspan]="cols1">
+    <div class="left-side-1">
+    
+    </div>
+  </mat-grid-tile>
+
+  <!-- Formulario de registro -->
+  <mat-grid-tile [rowspan]="10" [colspan]="cols2" style="background-color: white;">
+    <mat-card class="example-card">
+      <h4 class="title">Crea tu cuenta en EvaluaIA</h4>
+      <span class="subtitle">Registro de usuario</span>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <!-- Nombre -->
+        <mat-label class="mat-subtitle">Nombre</mat-label>
+        <mat-form-field appearance="outline" class="full-width">
+          <input matInput type="text" formControlName="nombre" required />
+          <mat-error *ngIf="registerForm.get('nombre')?.hasError('required')">Nombre es requerido</mat-error>
+          <mat-error *ngIf="registerForm.get('nombre')?.hasError('maxlength')">Máximo 30 caracteres</mat-error>
+        </mat-form-field>
+
+        <!-- Apellidos -->
+        <mat-label class="mat-subtitle">Apellidos</mat-label>
+        <mat-form-field appearance="outline" class="full-width">
+          <!-- Aquí usas apellidos para el control -->
+          <input matInput type="text" formControlName="apellidos" required />
+          <mat-error *ngIf="registerForm.get('apellidos')?.hasError('required')">Apellido es requerido</mat-error>
+        </mat-form-field>
+
+        <!-- Fecha de nacimiento -->
+        <mat-label class="mat-subtitle">Fecha de nacimiento</mat-label>
+        <mat-form-field appearance="outline" class="full-width">
+          <input matInput [matDatepicker]="picker" formControlName="fecha_nacimiento" required />
+          <mat-error *ngIf="registerForm.get('fecha_nacimiento')?.hasError('required')">Fecha nacimiento es requerido</mat-error>
+          <mat-error *ngIf="registerForm.get('fecha_nacimiento')?.hasError('menorDeEdad')">
+            Debes ser mayor de 18 años para registrarte.
+          </mat-error>
+          
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <!-- Correo electrónico -->
+        <mat-label class="mat-subtitle">Correo electrónico</mat-label>
+        <mat-form-field appearance="outline" class="full-width">
+          <input matInput type="email" formControlName="email" required />
+          <mat-error *ngIf="registerForm.get('email')?.hasError('required')">Correo es requerido</mat-error>
+          <mat-error *ngIf="registerForm.get('email')?.hasError('email')">Correo inválido</mat-error>
+        </mat-form-field>
+
+        <!-- Contraseña -->
+        <mat-label class="mat-subtitle">Contraseña</mat-label>
+        <mat-form-field appearance="outline" class="full-width">
+          <input matInput type="password" formControlName="pass" required />
+          <mat-error *ngIf="registerForm.get('pass')?.hasError('required')">Contraseña es requerida</mat-error>
+          <mat-error *ngIf="registerForm.get('pass')?.hasError('minlength')">Mínimo 6 caracteres</mat-error>
+        </mat-form-field>
+
+        <!-- Botón -->
+        <button mat-flat-button color="primary" class="full-width submit-btn" [disabled]="registerForm.invalid">
+          Registrarse
+        </button>
+      </form>
+
+      <span class="login-text">
+        ¿Ya tienes cuenta?
+        <a href="/login" class="login-link">Inicia sesión</a>
+      </span>
+    </mat-card>
+  </mat-grid-tile>
+
+  <!-- Imagen a la derecha -->
+  <mat-grid-tile class="left-side-2" [colspan]="cols1" *ngIf="!isMobile" rowspan="9">
+    <img src="https://i.postimg.cc/50gSSzXP/miau.webp" alt="Imagen de educación" class="logo" />
+  </mat-grid-tile>
+</mat-grid-list>

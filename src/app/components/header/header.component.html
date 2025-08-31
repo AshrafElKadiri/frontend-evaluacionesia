@@ -1,0 +1,62 @@
+<mat-toolbar class="mat-toolbar">
+  <!-- Contenedor logo + texto -->
+  <div style="display: flex; align-items: center; color: white; padding-top: 5px;" (click)="irAHome()">
+    <mat-icon *ngIf="sideNavState" style="margin-right: 8px;">psychology</mat-icon>
+    
+    <span>
+        <ng-container *ngIf="sideNavState">
+            <span style="font-family: 'Roboto'; font-size: 20px; letter-spacing: 1px; font-weight: 100;">EVALUA</span>
+        </ng-container>
+        <span *ngIf="sideNavState" style="font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 20px; margin-left: 2px;">IA</span>
+    </span>
+  </div>
+
+  <!-- Botón menú -->
+  <button mat-icon-button class="icon-menu" (click)="onSidenavToggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  
+  <span class="flex-1-auto"></span>
+
+  <!-- Perfil -->
+  <button mat-icon-button [matMenuTriggerFor]="profileMenu"  class="position-relative align-items-center justify-content-center profile-btn-dd d-none d-lg-flex" aria-label="Profile">
+    <img 
+      src="https://i.postimg.cc/t48P352R/user-1.png" 
+      class="rounded-circle object-cover icon-30">
+  </button>
+
+
+<mat-menu #profileMenu="matMenu" class="profile-menu-panel">
+  <!-- Header con gradiente sutil -->
+  <div class="profile-header">
+    <div class="user-info">
+      <div class="user-details">
+        <div class="user-name">{{usuario?.nombre}} {{usuario?.apellidos}}</div>
+        <div class="user-email">{{usuario?.correo}}</div>
+      </div>
+    </div>
+  </div>
+
+  <mat-divider class="custom-divider"></mat-divider>
+
+  <!-- Opciones con iconos y hover mejorado -->
+  <div class="menu-options">
+    <a class="menu-item profile-link" href="/docentes/perfil">
+      <div class="menu-item-content">
+        <mat-icon class="menu-icon">person</mat-icon>
+        <span class="menu-text">Mi perfil</span>
+      </div>
+      <mat-icon class="chevron-icon">chevron_right</mat-icon>
+    </a>
+
+    <div class="menu-item logout-item" (click)="cerrarSesion()">
+      <div class="menu-item-content">
+        <mat-icon class="menu-icon logout-icon">logout</mat-icon>
+        <span class="menu-text">Cerrar sesión</span>
+      </div>
+    </div>
+  </div>
+</mat-menu>
+
+
+</mat-toolbar>

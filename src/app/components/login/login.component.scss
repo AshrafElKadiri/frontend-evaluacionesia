@@ -1,0 +1,106 @@
+.left-side-1 {
+    background-color: #eef3ff;
+    width: 100%;
+    height: 100%;
+    border-color: #eef3ff;
+    display: flex;
+    align-items: center;   
+    padding-left: 20px;
+
+}
+
+
+.right-side-1 {
+    background-color: white;
+    width: 100%;
+    height: 100%;
+}
+
+
+.left-side-2 {
+    background-color: #eef3ff;
+    width: 100%;
+    height: 100%;
+    border-color: #eef3ff;
+
+    .logo{
+        width: 500px;
+        height: 500px;
+    }
+
+}
+
+.example-card{
+    background-color: white;
+    max-width: 450px;
+    max-height: 650px;
+    box-shadow: none !important;
+}
+
+.full-width {
+    min-width: 100%;
+}
+
+.title {
+    color: rgb(58, 71, 82);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.subtitle {
+  color: rgb(58, 71, 82);
+  font-size: 14px;
+  margin-top: 8px;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 30px;
+
+}
+
+.mat-subtitle{
+    box-sizing: border-box;
+    display: block;
+    color: rgb(58, 71, 82);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    width: 420px;
+    line-height: 21.344px;
+
+}
+
+.login-text{
+    box-sizing: border-box;
+    color: rgb(58, 71, 82);
+    color-scheme: light;
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    margin-top: 24px;
+    line-height: 21.344px;
+}
+
+.login-link{
+    box-sizing: border-box;
+    color: rgb(27, 132, 255);
+    color-scheme: light;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.submit-btn{
+    margin-top: 25px;
+}
+
+.mat-field{
+    margin-bottom: 10px;
+}
+
+.logo1{
+    width: 125px;
+    height: 125px;;
+}

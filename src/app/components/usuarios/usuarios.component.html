@@ -1,0 +1,236 @@
+<div class="users-container">
+    <div class="row mb-4">
+        <div class="col-lg-8 col-sm-6" style="font-family: 'Poppins', sans-serif; color: rgb(58, 71, 82);">
+            <h4 class="page-title" style=" margin-bottom: 4px; font-size: 18px; font-weight:600;"> Usuarios </h4>
+           <div class="d-flex align-items-center justify-content-start" style=" font-size: 14px;">
+            <div>
+                <a href="/dashboard/general" class="dashboard-link">Dashboard</a>
+
+            </div>
+            <div style="font-size: 15px; margin-right: 20px; margin-left: 10px;">
+                >
+            </div>
+            <div style="color: rgb(27, 132, 255);">Usuarios</div>
+           </div>
+        </div>   
+    </div>
+      
+    <mat-card class="cardWithShadow">
+        <mat-card-content style="padding: 30px;">
+            <div class="row justify-content-between gap-16">
+                <div class="col-lg-4 d-flex align-items-center">
+                    <mat-form-field appearance="outline" class="small w-100 hide-hint compact-field">
+                        <input matInput style="font-family: 'Poppins', sans-serif; font-size: 14px;" placeholder="Buscar usuario" (keyup)="applyFilter($event)" />
+                        <mat-icon matSuffix>
+                            search
+                        </mat-icon>
+                    </mat-form-field>
+                </div>
+                <div class="col-lg-4 d-flex align-items-center justify-content-end">
+                    <button mat-flat-button (click)="nuevoUsuario()" color="primary" style="font-family: 'Poppins', sans-serif;">
+                        Añadir usuario
+                    </button>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="cardWithShadow">
+        <mat-card-content>
+            <div class="row justify-content-center m-3">
+                <table mat-table [dataSource]="dataSource" style="background-color: white;">
+                    
+                    <!-- ID Column -->
+                    <ng-container matColumnDef="id">
+                        <th mat-header-cell *matHeaderCellDef class="txt-enc"> ID </th>
+                        <td mat-cell *matCellDef="let usuario" class="txt-normal"> {{usuario.id}} </td>
+                    </ng-container>
+
+                    <!-- Nombre Column -->
+                    <ng-container matColumnDef="nombre">
+                        <th mat-header-cell *matHeaderCellDef class="txt-enc"> Nombre </th>
+                        <td mat-cell *matCellDef="let usuario" class="txt-normal"> {{usuario.nombre}} {{usuario.apellidos}} </td>
+                    </ng-container>
+
+                    <!-- Email Column -->
+                    <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef class="txt-enc"> Email </th>
+                        <td mat-cell *matCellDef="let usuario" class="txt-normal"> {{usuario.correo}} </td>
+                    </ng-container>
+
+                    <!-- Fecha Nacimiento Column -->
+                    <ng-container matColumnDef="fechaNacimiento">
+                        <th mat-header-cell *matHeaderCellDef class="txt-enc"> Fecha Nacimiento </th>
+                        <td mat-cell *matCellDef="let usuario" class="txt-normal"> {{usuario.fechaNacimiento | date:'dd/MM/yyyy'}} </td>
+                    </ng-container>
+
+                    <!-- Rol Column -->
+                    <ng-container matColumnDef="rol">
+                        <th mat-header-cell *matHeaderCellDef class="txt-enc"> Rol </th>
+                        <td mat-cell *matCellDef="let usuario" class="txt-normal"> 
+                            Usuario
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="fechaRegistro">
+                        <th mat-header-cell *matHeaderCellDef class="txt-enc"> Fecha Registro </th>
+                        <td mat-cell *matCellDef="let usuario" class="txt-normal"> {{usuario.fechaRegistro | date:'dd/MM/yyyy'}} </td>
+                    </ng-container>
+
+                    <!-- Acciones Column -->
+                    <ng-container matColumnDef="acciones">
+                        <th mat-header-cell *matHeaderCellDef class="txt-enc"> Acciones </th>
+                        <td mat-cell *matCellDef="let usuario" class="txt-normal"> 
+                            <button mat-icon-button color="primary" (click)="actualizarUsuario(usuario.id)" 
+                                    matTooltip="Editar usuario">
+                                <mat-icon>
+                                  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#434343"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
+                                </mat-icon>
+                            </button>
+                            <button mat-icon-button color="warn" (click)="confirmarEliminacion(usuario)" 
+                                    matTooltip="Eliminar usuario">
+                                <mat-icon>
+                                  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#434343"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+                                </mat-icon>
+                            </button>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+
+                <!-- Mensaje cuando no hay datos -->
+                <div *ngIf="dataSource.data.length === 0" class="no-data-message">
+                    <mat-icon>person_off</mat-icon>
+                    <p>No se encontraron usuarios</p>
+                </div>
+
+                <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                                showFirstLastButtons
+                                aria-label="Seleccionar página de usuarios"
+                                style="background-color: white;">
+                </mat-paginator>      
+            </div>
+        </mat-card-content>        
+    </mat-card>
+</div>
+
+<ng-template #confirmDialog let-data>
+  <h3 mat-dialog-title class="mat-mdc-dialog-title">Confirmar eliminación</h3>
+  <mat-dialog-content class="mat-dialog-content">
+    ¿Estás seguro de que quieres eliminar al usuario <b>{{ data.nombre }} {{ data.apellidos }}</b>?
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button [mat-dialog-close]="false">Cancelar</button>
+    <button mat-button color="warn" [mat-dialog-close]="true">Eliminar</button>
+  </mat-dialog-actions>
+</ng-template>
+
+<ng-template #registerUserDialog>
+  <h3 mat-dialog-title class="mat-mdc-dialog-title" style="margin-bottom: 10px;">Registro de usuario</h3>
+  <mat-dialog-content class="mat-dialog-content" style="padding-top: 10px;">
+
+    <form [formGroup]="registerUserForm">
+      
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label>Nombre</mat-label>
+        <input matInput type="text" formControlName="nombre" required />
+        <mat-error *ngIf="registerUserForm.get('nombre')?.hasError('required')">Nombre es requerido</mat-error>
+        <mat-error *ngIf="registerUserForm.get('nombre')?.hasError('maxlength')">Máximo 30 caracteres</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label>Apellidos</mat-label>
+        <input matInput type="text" formControlName="apellidos" required />
+        <mat-error *ngIf="registerUserForm.get('apellidos')?.hasError('required')">Apellido es requerido</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label>Fecha de nacimiento</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="fecha_nacimiento" required />
+        <mat-error *ngIf="registerUserForm.get('fecha_nacimiento')?.hasError('required')">Fecha nacimiento es requerido</mat-error>
+        <mat-error *ngIf="registerUserForm.get('fecha_nacimiento')?.hasError('menorDeEdad')">
+          Debes ser mayor de 18 años para registrarte.
+        </mat-error>
+        
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label >Correo electrónico</mat-label>
+        <input matInput type="email" formControlName="email" required />
+        <mat-error *ngIf="registerUserForm.get('email')?.hasError('required')">Correo es requerido</mat-error>
+        <mat-error *ngIf="registerUserForm.get('email')?.hasError('email')">Correo inválido</mat-error>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" formControlName="pass" required />
+        <mat-error *ngIf="registerUserForm.get('pass')?.hasError('required')">Contraseña es requerida</mat-error>
+        <mat-error *ngIf="registerUserForm.get('pass')?.hasError('minlength')">Mínimo 6 caracteres</mat-error>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button [mat-dialog-close]="false">Cancelar</button>
+    <button mat-flat-button color="primary" 
+            [disabled]="registerUserForm.invalid" 
+            [mat-dialog-close]="true">
+      Registrar
+    </button>
+  </mat-dialog-actions>
+</ng-template>
+
+<ng-template #updateUserDialog>
+  <h3 mat-dialog-title class="mat-mdc-dialog-title" style="margin-bottom: 10px;">Actualizar datos de usuario</h3>
+  <mat-dialog-content class="mat-dialog-content" style="padding-top: 10px;">
+
+    <form [formGroup]="updateUserForm">
+
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label>Nombre</mat-label>
+        <input matInput type="text" formControlName="nombre" required />
+        <mat-error *ngIf="updateUserForm.get('nombre')?.hasError('required')">Nombre es requerido</mat-error>
+        <mat-error *ngIf="updateUserForm.get('nombre')?.hasError('maxlength')">Máximo 30 caracteres</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label >Apellidos</mat-label>
+        <input matInput type="text" formControlName="apellidos" required />
+        <mat-error *ngIf="updateUserForm.get('apellidos')?.hasError('required')">Apellido es requerido</mat-error>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label >Fecha de nacimiento</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="fecha_nacimiento" required />
+        <mat-error *ngIf="updateUserForm.get('fecha_nacimiento')?.hasError('required')">Fecha nacimiento es requerido</mat-error>
+        <mat-error *ngIf="updateUserForm.get('fecha_nacimiento')?.hasError('menorDeEdad')">
+          Debes ser mayor de 18 años para registrarte.
+        </mat-error>
+        
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label >Correo electrónico</mat-label>
+        <input matInput type="email" formControlName="email" required />
+        <mat-error *ngIf="updateUserForm.get('email')?.hasError('required')">Correo es requerido</mat-error>
+        <mat-error *ngIf="updateUserForm.get('email')?.hasError('email')">Correo inválido</mat-error>
+      </mat-form-field>
+
+    </form>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button [mat-dialog-close]="false">Cancelar</button>
+    <button mat-flat-button color="primary" 
+            [disabled]="updateUserForm.invalid" 
+            [mat-dialog-close]="true">
+      Actualizar
+    </button>
+  </mat-dialog-actions>
+</ng-template>

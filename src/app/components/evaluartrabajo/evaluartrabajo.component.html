@@ -1,0 +1,637 @@
+<div class="envios-container">
+    <div class="row mb-4">
+        <div class="col-lg-8 col-sm-6" style="font-family: 'Poppins', sans-serif; color: rgb(58, 71, 82);">
+            <h4 class="page-title" style=" margin-bottom: 4px; font-size: 18px; font-weight:600;"> Evaluar Trabajo </h4>
+           <div class="d-flex align-items-center justify-content-start" style=" font-size: 14px;">
+            <div>
+                <a href="/dashboard/general" class="dashboard-link">Docentes</a>
+
+            </div>
+            <div style="font-size: 15px; margin-right: 20px; margin-left: 10px;">
+                >
+            </div>
+            <div style="color: rgb(27, 132, 255);">Evaluar Trabajo</div>
+           </div>
+        </div>   
+    </div>
+
+        
+    <div class="row justify-content-between" >
+        <div class="col" >
+            <mat-card class="cardWithShadow borde" >
+                <mat-card-content style="padding: 30px;">
+                    <div class="row justify-content-between gap-16">
+                        <div class="col-lg-4 d-flex align-items-center">
+                            <mat-form-field appearance="outline" class="small w-100 hide-hint compact-field">
+                                <input matInput style="font-family: 'Poppins', sans-serif; font-size: 14px;" placeholder="Buscar criterio" (keyup)="applyFilter($event)" />
+                                <mat-icon matSuffix>search</mat-icon>
+                            </mat-form-field>
+                        </div>
+                        <div class="col-lg-4 d-flex align-items-center justify-content-end">
+                            <button mat-flat-button (click)="nuevoCriterio()" color="primary" style="font-family: 'Poppins', sans-serif;">
+                                Añadir criterio
+                            </button>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card class="cardWithShadow borde" >
+                <mat-card-content style="padding: 16px;">
+                   
+                    <div class="row justify-content-center">
+                        <table mat-table [dataSource]="dataSource" style="background-color: white;">
+
+                            <!-- Nombre Column -->
+                            <ng-container matColumnDef="nombre" >
+                                <th mat-header-cell *matHeaderCellDef class="txt-enc"> Criterio </th>
+                                <td mat-cell *matCellDef="let criterio" class="txt-normal" style="max-width: 130px; min-height: 150px"> 
+                                    <div style="overflow: hidden;text-overflow: ellipsis; white-space: normal; ">
+                                        {{criterio.nombre}}
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <!-- Peso Column -->
+                            <ng-container matColumnDef="peso">
+                                <th mat-header-cell *matHeaderCellDef class="txt-enc"> Peso (%) </th>
+                                <td mat-cell *matCellDef="let criterio" class="txt-normal"> {{criterio.peso}}% </td>
+                            </ng-container>
+
+                            <!-- Niveles Columns -->
+                            <ng-container matColumnDef="nivel1">
+                                <th mat-header-cell *matHeaderCellDef class="txt-enc"> Nivel 1 </th>
+                                <td mat-cell *matCellDef="let criterio" class="txt-normal" style="padding: 16px;">
+                                    <textarea matInput 
+                                            readonly
+                                            [value]="criterio.niveles[1]"
+                                            class="table-textarea"
+                                            rows="3"
+                                            cols="18"
+                                            style="resize: none;">
+                                    </textarea>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="nivel2">
+                                <th mat-header-cell *matHeaderCellDef class="txt-enc"> Nivel 2 </th>
+                                <td mat-cell *matCellDef="let criterio" class="txt-normal">
+                                    <textarea matInput 
+                                            readonly
+                                            [value]="criterio.niveles[2]"
+                                            class="table-textarea"
+                                            rows="3"
+                                            cols="18"
+                                            style="resize: none;">
+                                    </textarea>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="nivel3">
+                                <th mat-header-cell *matHeaderCellDef class="txt-enc"> Nivel 3 </th>
+                                <td mat-cell *matCellDef="let criterio" class="txt-normal">
+                                    <textarea matInput 
+                                  readonly
+                                  [value]="criterio.niveles[3]"
+                                  class="table-textarea"
+                                  rows="3"
+                                  cols="18"
+                                  style="resize: none;">
+                        </textarea>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="nivel4">
+                                <th mat-header-cell *matHeaderCellDef class="txt-enc"> Nivel 4 </th>
+                                <td mat-cell *matCellDef="let criterio" class="txt-normal">
+                                    <textarea matInput 
+                                            readonly
+                                            [value]="criterio.niveles[4]"
+                                            class="table-textarea"
+                                            rows="3"
+                                            cols="18"
+                                            style="resize: none;">
+                                    </textarea>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="nivel5">
+                                <th mat-header-cell *matHeaderCellDef class="txt-enc"> Nivel 5 </th>
+                                <td mat-cell *matCellDef="let criterio" class="txt-normal">
+                                    <textarea matInput 
+                                        readonly
+                                        [value]="criterio.niveles[5]"
+                                        class="table-textarea"
+                                        rows="3"
+                                        cols="18"
+                                        style="resize: none;">
+                                    </textarea>    
+                                </td>
+                            </ng-container>
+
+                            <!-- Acciones Column -->
+                            <ng-container matColumnDef="acciones">
+                                <th mat-header-cell *matHeaderCellDef class="txt-enc"> Acciones </th>
+                                <td mat-cell *matCellDef="let criterio" class="txt-normal">
+                                <button mat-icon-button color="primary" (click)="editarCriterio(criterio)"
+                                    matTooltip="Editar criterio">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                                <button mat-icon-button color="warn" (click)="eliminarCriterio(criterio)"
+                                    matTooltip="Eliminar criterio">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                        </table>
+
+                        <!-- Mensaje cuando no hay datos -->
+                        <div *ngIf="dataSource.data.length === 0" class="no-data-message">
+                            <p>No se encontraron criterios en la rúbrica</p>
+                        </div>
+
+                        <mat-paginator #paginatorCriterios [pageSizeOptions]="[5, 10, 20]"
+                            showFirstLastButtons
+                            aria-label="Seleccionar página de criterios"
+                            style="background-color: white;">
+                        </mat-paginator>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        
+    </div>
+
+    <div class="row justify-content-between mb-2" >
+        <div class="col-10" >
+            <mat-card class="cardWithShadow borde " >
+                <mat-card-content style="padding: 0px;">
+                    <div class="row" style="padding: 15px;">
+                        
+                        <div class="col-5 d-flex align-items-center justify-content-start" style="font-family: 'Poppins', sans-serif; font-weight: 600;">
+                            Trabajo Académico
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col d-flex align-items-center" style="padding-left: 0px; border: 1px solid rgb(235, 241, 246); border-bottom: none;">
+                            <mat-form-field appearance="outline" class="hide-hint no-border" color="primary" style="width: 100%;">
+                                <textarea  [(ngModel)]="trabajo" [disabled]="!!archivoSubido" matInput placeholder="Pega o escribe aquí el texto completo del trabajo a evaluar." rows="15" style="padding: 15px; resize: none;"></textarea>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row" style="border: 1px solid rgb(235, 241, 246); border-top: none; padding: 20px">
+                        <div class="col d-flex align-items-center" > 
+                            <button mat-stroked-button color="accent" (click)="trabajoInput.click()">
+                                <mat-icon>upload_file</mat-icon>
+                                    Subir un trabajo
+                            </button>
+                            <input type="file" #trabajoInput hidden (change)="onTrabajoFileSelected($event)" accept=".txt,.doc,.docx,.pdf">
+                        <div *ngIf="archivoSubido" style="margin-top: 10px; display: flex; align-items: center; gap: 8px; padding-left: 15px; margin: 0px;">
+                            <mat-icon color="primary">description</mat-icon>
+                            <span>{{ archivoSubido.name }}</span>
+                            <button mat-icon-button color="warn" (click)="eliminarTrabajo()">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                        </div>
+                        
+                        </div>
+                        <div class="col d-flex align-items-center justify-content-end">
+                            <button mat-flat-button (click)="evaluar()">{{ evaluating ? 'Evaluando...' : 'Evaluar' }}</button>
+                        </div>
+                    </div> 
+                        
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <div class="col-2">
+            <mat-card class="cardWithShadow">
+                <mat-card-content style="height: 559px;">
+                    <div class="row d-flex align-items-center">
+                        <div class="col d-flex align-items-center justify-content-start" style="font-family: 'Poppins', sans-serif; font-weight: 600;">
+                            Parámetros
+                        </div>
+                    </div>
+
+                    <div class="row d-flex align-items-center mt-4">
+                        <div class="col d-flex align-items-center justify-content-start" style="font-family: 'Poppins', sans-serif; padding-left: 0px;">
+                            <mat-form-field appearance="outline" class="w-100 hide-hint no-border">
+                            <mat-label>Modelo</mat-label>
+                            <mat-select [(value)]="modelo">
+                              <mat-option value="gpt-4">GPT-4</mat-option> 
+                              <mat-option value="gpt-4o">GPT-4o</mat-option>
+                              <mat-option value="gpt-4.1">GPT-4.1</mat-option>
+                              <mat-option value="gpt-4.1-mini">GPT-4.1 Mini</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row d-flex align-items-center mt-2">
+                        <div class="col d-flex align-items-center justify-content-start" style="padding-left: 0px;">
+                            <div class="w-100" style="padding-left: 16px;">
+                                <div class="d-flex justify-content-between align-items-center mb-2">                                 
+                                    <label class="mat-body-2" style="color: #44474e; font-size: 13px; font-weight: 400;">Temperatura</label>                                 
+                                    <label class="mat-body-2" style="color: #44474e; font-size: 18px; font-weight: 400;">{{temperatura}}</label>                                 
+                                </div>
+                                <input 
+                                    type="range" 
+                                    [(ngModel)]="temperatura" 
+                                    name="temperatura"
+                                    min="0" 
+                                    max="1" 
+                                    step="0.1"
+                                    class="w-100"
+                                    style="height: 8px; appearance: none; background: #ddd; border-radius: 5px; outline: none;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row d-flex align-items-center mt-2">
+                        <div class="col d-flex align-items-center justify-content-start" style="padding-left: 0px;">
+                            <div class="w-100" style="padding-left: 16px;">
+                                <div class="d-flex justify-content-between align-items-center mb-2">                                 
+                                    <label class="mat-body-2" style="color: #44474e; font-size: 13px; font-weight: 400;">Max Tokens</label>                                 
+                                    <label class="mat-body-2" style="color: #44474e; font-size: 18px; font-weight: 400;">{{maxTokens}}</label>                                 
+                                </div>
+                                <input 
+                                    type="range" 
+                                    [(ngModel)]="maxTokens" 
+                                    name="maxTokens"
+                                    min="0" 
+                                    max="4096" 
+                                    step="1"
+                                    class="w-100"
+                                    style="height: 8px; appearance: none; background: #ddd; border-radius: 5px; outline: none;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row d-flex align-items-center mt-4">
+                        <div class="col d-flex align-items-center justify-content-start" style="padding-left: 0px;">
+                            <div class="w-100" style="padding-left: 16px;">
+                                <div class="d-flex justify-content-between align-items-center mb-2">                                 
+                                    <label class="mat-body-2" style="color: #44474e; font-size: 13px; font-weight: 400;">Top P</label>                                 
+                                    <label class="mat-body-2" style="color: #44474e; font-size: 18px; font-weight: 400;">{{top_p}}</label>                                 
+                                </div>
+                                <input 
+                                    type="range" 
+                                    [(ngModel)]="top_p" 
+                                    name="top_p"
+                                    min="0" 
+                                    max="1" 
+                                    step="0.1"
+                                    class="w-100"
+                                    style="height: 8px; appearance: none; background: #ddd; border-radius: 5px; outline: none;">
+                            </div>
+                        </div>
+                    </div>
+
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+
+    <div class="row justify-content-between mb-5">
+        <div class="col" >
+            <mat-card class="cardWithShadow borde" >
+                <mat-card-content style="padding: 0px;">
+                    <div class="row" style="padding: 15px;">
+                        
+                        <div class="col-5 d-flex align-items-center justify-content-start" style="font-family: 'Poppins', sans-serif; font-weight: 600; ">
+                            Resultados
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-center" style="padding: 15px;">  
+                        
+                      <table mat-table [dataSource]="dataSourceResultados" style="background-color: white;">
+                        <!-- Nombre Column -->
+                        <ng-container matColumnDef="nombre" >
+                            <th mat-header-cell *matHeaderCellDef class="txt-enc"> Criterio </th>
+                            <td mat-cell *matCellDef="let resultado" class="txt-normal" style="max-width: 130px; min-height: 150px"> 
+                              <div style="overflow: hidden;text-overflow: ellipsis; white-space: normal; ">
+                                  {{resultado.nombre_criterio}}
+                              </div>
+                            </td>
+                            <td mat-footer-cell *matFooterCellDef class="f-w-600 f-s-16" style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 18px;">
+                              Total
+                            </td>
+                          
+                        </ng-container>
+
+                        <!-- Nota Column -->
+                        <ng-container matColumnDef="nota">
+                            <th mat-header-cell *matHeaderCellDef class="txt-enc"> Nota </th>
+                            <td mat-cell *matCellDef="let resultado" class="txt-normal"> {{resultado.nota_ponderada_criterio}} </td>
+                            <td mat-footer-cell *matFooterCellDef style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 18px;">
+                              {{ totalNotas() }}
+                            </td>
+                                                 
+                        </ng-container>
+
+                        <!-- Observaciones Columns -->
+                        <ng-container matColumnDef="observacion">
+                          <th mat-header-cell *matHeaderCellDef class="txt-enc"> Observaciones </th>
+                          <td mat-cell *matCellDef="let resultado" class="txt-normal" style="padding: 16px;">
+                            <textarea matInput 
+                              readonly
+                              [value]="resultado.observaciones_criterio"
+                              class="table-textarea"
+                              rows="3"
+                              cols="140"
+                              style="resize: none;">
+                            </textarea>
+                          </td>
+                          <td mat-footer-cell *matFooterCellDef></td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumnsResultados"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumnsResultados;"></tr>
+                        <tr mat-footer-row *matFooterRowDef="displayedColumnsResultados"></tr>
+                        
+ 
+                      </table>
+
+                      <!-- Mensaje cuando no hay datos -->
+                      <div *ngIf="dataSourceResultados.data.length === 0" class="no-data-message">
+                        <p>No se encontraron resultados que mostrar</p>
+                      </div>
+
+                      <mat-paginator #paginatorResultados [pageSizeOptions]="[5, 10, 20]"
+                        showFirstLastButtons
+                        aria-label="Seleccionar página de resultados"
+                        style="background-color: white;">
+                      </mat-paginator>
+                        
+                    </div>
+
+                    <div class="row mb-3" style="padding: 15px;">
+                        <div class="col d-flex justify-content-end gap-2">
+                            <button mat-flat-button class="btn-descargar" (click)="descargarResultados()" [disabled]="resultado.length === 0">
+                                <mat-icon>download</mat-icon>
+                                Descargar
+                            </button>
+                            <button mat-flat-button color="primary" (click)="abrirDialogo()" [disabled]="resultado.length === 0">
+                                <mat-icon>share</mat-icon>
+                                Compartir
+                            </button>
+                        </div>
+                    </div>
+                    
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>
+
+<ng-template #registerCriteriaDialog>
+  <h3 mat-dialog-title class="mat-mdc-dialog-title" style="margin-bottom: 10px;">
+    Añadir Criterio
+  </h3>
+
+  <mat-dialog-content class="mat-dialog-content" style="padding-top: 10px;">
+    <form [formGroup]="registerCriteriarForm">
+
+      <!-- Nombre del criterio -->
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label>Nombre del criterio</mat-label>
+        <input matInput type="text" formControlName="nombre" required />
+        <mat-error *ngIf="registerCriteriarForm.get('nombre')?.hasError('required')">
+          Nombre es requerido
+        </mat-error>
+        <mat-error *ngIf="registerCriteriarForm.get('nombre')?.hasError('maxlength')">
+          Máximo 50 caracteres
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Peso en % -->
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label>Peso (%)</mat-label>
+        <input matInput type="number" formControlName="peso" min="0" max="100" required />
+        <mat-error *ngIf="registerCriteriarForm.get('peso')?.hasError('required')">
+          Peso es requerido
+        </mat-error>
+        <mat-error *ngIf="registerCriteriarForm.get('peso')?.hasError('min')">
+          Mínimo 0%
+        </mat-error>
+        <mat-error *ngIf="registerCriteriarForm.get('peso')?.hasError('max')">
+          Máximo 100%
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Descripción de niveles -->
+      <div *ngFor="let nivel of [5,4,3,2,1]">
+        <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 10px;">
+          <mat-label>Descripción nivel {{nivel}}</mat-label>
+          <textarea matInput rows="2" formControlName="nivel{{nivel}}" required></textarea>
+          <mat-error *ngIf="registerCriteriarForm.get('nivel' + nivel)?.hasError('required')">
+            Descripción requerida para nivel {{nivel}}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button [mat-dialog-close]="false">Cancelar</button>
+    <button mat-flat-button color="primary" 
+            [disabled]="registerCriteriarForm.invalid" 
+            [mat-dialog-close]="true">
+      Guardar
+    </button>
+  </mat-dialog-actions>
+</ng-template>
+
+
+<ng-template #confirmDialog let-data>
+  <h3 mat-dialog-title class="mat-mdc-dialog-title">Confirmar eliminación</h3>
+  <mat-dialog-content class="mat-dialog-content">
+    ¿Estás seguro de que quieres eliminar el criterio <b>{{ data.nombre }} {{ data.apellidos }}</b>?
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button [mat-dialog-close]="false">Cancelar</button>
+    <button mat-button color="warn" [mat-dialog-close]="true">Eliminar</button>
+  </mat-dialog-actions>
+</ng-template>
+
+<ng-template #editCriteriaDialog>
+  <h3 mat-dialog-title class="mat-mdc-dialog-title" style="margin-bottom: 10px;">
+    Editar Criterio
+  </h3>
+
+  <mat-dialog-content class="mat-dialog-content" style="padding-top: 10px;">
+    <form [formGroup]="editCriteriarForm">
+
+      <!-- Nombre del criterio -->
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label>Nombre del criterio</mat-label>
+        <input matInput type="text" formControlName="nombre" required />
+        <mat-error *ngIf="editCriteriarForm.get('nombre')?.hasError('required')">
+          Nombre es requerido
+        </mat-error>
+        <mat-error *ngIf="editCriteriarForm.get('nombre')?.hasError('maxlength')">
+          Máximo 50 caracteres
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Peso en % -->
+      <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 15px;">
+        <mat-label>Peso (%)</mat-label>
+        <input matInput type="number" formControlName="peso" min="0" max="100" required />
+        <mat-error *ngIf="editCriteriarForm.get('peso')?.hasError('required')">
+          Peso es requerido
+        </mat-error>
+        <mat-error *ngIf="editCriteriarForm.get('peso')?.hasError('min')">
+          Mínimo 0%
+        </mat-error>
+        <mat-error *ngIf="editCriteriarForm.get('peso')?.hasError('max')">
+          Máximo 100%
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Descripción de niveles -->
+      <div *ngFor="let nivel of [5,4,3,2,1]">
+        <mat-form-field appearance="outline" class="full-width" style="margin-bottom: 10px;">
+          <mat-label>Descripción nivel {{nivel}}</mat-label>
+          <textarea matInput rows="2" formControlName="nivel{{nivel}}" required></textarea>
+          <mat-error *ngIf="editCriteriarForm.get('nivel' + nivel)?.hasError('required')">
+            Descripción requerida para nivel {{nivel}}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button [mat-dialog-close]="false">Cancelar</button>
+    <button mat-flat-button color="primary" 
+            [disabled]="editCriteriarForm.invalid" 
+            [mat-dialog-close]="true">
+      Guardar
+    </button>
+  </mat-dialog-actions>
+</ng-template>
+
+<ng-template #sendDialog let-data>
+  <h3 mat-dialog-title class="mat-mdc-dialog-title">Compartir Resultados</h3>
+  
+  <mat-dialog-content class="mat-dialog-content" >
+    <form [formGroup]="sendForm" class="email-form">
+      <!-- Campo de destinatario -->
+      <mat-form-field appearance="outline" class="full-width" style="margin-top: 15px;">
+        <mat-label>Destinatario</mat-label>
+        <input 
+          matInput 
+          type="email" 
+          formControlName="to"
+          placeholder="ejemplo@correo.com" >
+        <mat-icon matSuffix>email</mat-icon>
+        <mat-error *ngIf="sendForm.get('to')?.invalid && sendForm.get('to')?.touched">
+          <span *ngIf="sendForm.get('to')?.errors?.['required']">El destinatario es requerido</span>
+          <span *ngIf="sendForm.get('to')?.errors?.['email']">Introduce un email válido</span>
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Campo de asunto -->
+      <mat-form-field appearance="outline" class="full-width" style="margin-top: 15px;">
+        <mat-label>Asunto</mat-label>
+        <input 
+          matInput 
+          formControlName="subject"
+          placeholder="Resultados de evaluación IA">
+        <mat-error *ngIf="sendForm.get('subject')?.invalid && sendForm.get('subject')?.touched">
+          <span *ngIf="sendForm.get('subject')?.errors?.['required']">El asunto es requerido</span>
+          <span *ngIf="sendForm.get('subject')?.errors?.['minlength']">El asunto debe tener al menos 3 caracteres</span>
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Mensaje adicional (opcional) -->
+      <mat-form-field appearance="outline" class="full-width" style="margin-top: 15px;">
+        <mat-label>Mensaje adicional (opcional)</mat-label>
+        <textarea 
+          matInput 
+          formControlName="message"
+          rows="3"
+          placeholder="Añade un mensaje personalizado..."></textarea>
+        <mat-error *ngIf="sendForm.get('message')?.invalid && sendForm.get('message')?.touched">
+          <span *ngIf="sendForm.get('message')?.errors?.['maxlength']">El mensaje no puede superar los 500 caracteres</span>
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Información de qué se enviará -->
+      <div class="file-upload-section" >
+        <label style="margin-bottom: 10px;">Adjuntar archivo (opcional)</label>
+        
+        <!-- Zona de drop -->
+        <div 
+          class="file-drop-zone"
+          [class.drag-over]="dragOver"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onFileDropped($event)"
+          (click)="fileInput.click()">
+          
+          <div class="drop-zone-content">
+            <mat-icon class="upload-icon">cloud_upload</mat-icon>
+            <p class="drop-text" *ngIf="!attachedFile">
+              Arrastra un archivo aquí o <span class="click-text">haz clic para seleccionar</span>
+            </p>
+            <p class="drop-text" *ngIf="attachedFile">
+              <span class="click-text">Haz clic para cambiar el archivo</span>
+            </p>
+          </div>
+
+          <!-- Input file oculto -->
+          <input 
+            #fileInput
+            type="file" 
+            accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png"
+            (change)="onFileSelected($event)"
+            style="display: none;">
+        </div>
+
+        <!-- Archivo adjunto -->
+        <div class="attached-file" *ngIf="attachedFile">
+          <div class="file-item">
+            <div class="file-info">
+              <mat-icon class="file-icon">{{ getFileIcon(attachedFile.type) }}</mat-icon>
+              <div class="file-details">
+                <span class="file-name">{{ attachedFile.name }}</span>
+                <span class="file-size">{{ formatFileSize(attachedFile.size) }}</span>
+              </div>
+            </div>
+            <button 
+              mat-icon-button 
+              color="warn" 
+              (click)="removeFile()"
+              type="button">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Límites de archivo -->
+        <div class="file-limits">
+          <small>Un archivo máximo de 10MB. Formatos: PDF, DOC, DOCX, TXT.</small>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancelar</button>
+    <button mat-raised-button color="primary" (click)="enviarEmail()" [disabled]="!sendForm.valid || sending">
+      <mat-icon *ngIf="sending" class="spinning">hourglass_empty</mat-icon>
+      <mat-icon *ngIf="!sending">send</mat-icon>
+      {{ sending ? 'Enviando...' : 'Enviar' }}
+    </button>
+  </mat-dialog-actions>
+</ng-template>
